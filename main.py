@@ -89,6 +89,22 @@ async def run_single_scenario(config: Config, gemini_api_key: str, scenario: Dic
     conversation_result = await simulator.simulate_conversation(scenario, url)
     
     if conversation_result['success']:
+        # Convert messages to standardized format (like Python code example)
+        conversation_messages = []
+        if conversation_result.get('messages'):
+            for msg in conversation_result['messages']:
+                formatted_msg = {
+                    "MESSAGE ID": msg['id'],
+                    "MESSAGE CONTENT": msg['content'],
+                    "MESSAGE DATE": msg['timestamp'],
+                    "MESSAGE TYPE": "TEXT",
+                    "SEND BY": "CLIENT" if msg['sender'] == 'user' else "BOT",
+                    "CONVERSATION ID": scenario['id'],
+                    "COMMAND TYPE": None,
+                    "COMMAND PAYLOAD": None
+                }
+                conversation_messages.append(formatted_msg)
+        
         # Analyze conversation
         analyzer = ConversationAnalyzer(gemini_api_key)
         
@@ -97,16 +113,20 @@ async def run_single_scenario(config: Config, gemini_api_key: str, scenario: Dic
             scenario
         )
         
-        # Prepare final result
+        # Prepare final result with standardized format
         result = {
             'scenario_id': scenario['id'],
             'scenario_name': scenario['name'],
             'url': url,
             'timestamp': datetime.now().isoformat(),
             'success': True,
-            'conversation': conversation_result,
+            'conversation': conversation_messages,  # Standardized format
             'analysis': analysis_result,
-            'detected_selectors': conversation_result.get('detected_selectors', {})
+            'metadata': {
+                'total_messages': len(conversation_messages),
+                'scenario_completed': conversation_result.get('scenario_completed', False),
+                'connection_type': conversation_result.get('connection_type', 'websocket')
+            }
         }
         
         # Save results

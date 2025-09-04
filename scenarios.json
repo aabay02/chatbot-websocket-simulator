@@ -233,26 +233,26 @@
     },
     "nesi_meshur": {
         "id": "nesi_meshur",
-        "name": "Destinasyon Meşhur Özellikleri",
-        "description": "Gidilen yerin neyle meşhur olduğu hakkında bilgi talebi",
-        "initial_message": "Bu destinasyon nesiyle meşhur?",
-        "expected_outcome": "Destinasyonun meşhur özellikleri, yemekleri ve aktiviteleri tanıtılır",
+        "name": "İstanbul'un Meşhur Özellikleri",
+        "description": "İstanbul'un neyle meşhur olduğu hakkında bilgi talebi",
+        "initial_message": "İstanbul nesiyle meşhur? En ünlü özellikleri nelerdir?",
+        "expected_outcome": "İstanbul'un meşhur özellikleri, yemekleri, tarihi yerleri ve kültürel aktiviteleri tanıtılır",
         "max_turns": 10
     },
     "gezilecek_yerler": {
         "id": "gezilecek_yerler",
-        "name": "Gezilecek Yerler",
-        "description": "Destinasyonda gezilecek yerler hakkında bilgi talebi",
-        "initial_message": "Orada gezilecek yerler nelerdir?",
-        "expected_outcome": "Önemli turistik yerler, müzeler ve aktiviteler önerilir",
+        "name": "İstanbul'da Gezilecek Yerler",
+        "description": "İstanbul'da gezilecek yerler hakkında bilgi talebi",
+        "initial_message": "İstanbul'da gezilecek yerler nelerdir? Bana öneriler verebilir misiniz?",
+        "expected_outcome": "İstanbul'daki önemli turistik yerler, müzeler ve aktiviteler önerilir",
         "max_turns": 12
     },
     "pasaport_vize": {
         "id": "pasaport_vize",
-        "name": "Pasaport-Vize Gereklilikleri",
-        "description": "Seyahat için pasaport ve vize gereklilikler hakkında bilgi",
-        "initial_message": "Bu seyahat için pasaport ve vize gerekli mi?",
-        "expected_outcome": "Pasaport ve vize gereklilikleri detaylarıyla açıklanır",
+        "name": "Yunanistan Pasaport-Vize Gereklilikleri",
+        "description": "Yunanistan seyahati için pasaport ve vize gereklilikler hakkında bilgi",
+        "initial_message": "Yunanistan'a gitmek için pasaport ve vize gerekli mi?",
+        "expected_outcome": "Yunanistan için pasaport ve vize gereklilikleri detaylarıyla açıklanır",
         "max_turns": 10
     },
     "tur_sorulari": {
@@ -265,10 +265,10 @@
     },
     "hava_durumu": {
         "id": "hava_durumu",
-        "name": "Hava Durumu Bilgisi",
-        "description": "Destinasyon hava durumu hakkında bilgi talebi",
-        "initial_message": "Oranın hava durumu nasıl?",
-        "expected_outcome": "Mevsimlik hava durumu ve giyim önerileri paylaşılır",
+        "name": "Antalya Hava Durumu Bilgisi",
+        "description": "Antalya'nın hava durumu hakkında bilgi talebi",
+        "initial_message": "Antalya'nın hava durumu nasıl? Bu mevsim için giyim önerileriniz var mı?",
+        "expected_outcome": "Antalya'nın mevsimlik hava durumu ve giyim önerileri paylaşılır",
         "max_turns": 8
     },
     "otel_sorulari": {
@@ -289,26 +289,50 @@
     },
     "otel_onerisi": {
         "id": "otel_onerisi",
-        "name": "Otel Önerisi", 
-        "description": "Destinasyon için otel önerisi talebi",
-        "initial_message": "Bu bölgede otel önerir misiniz?",
-        "expected_outcome": "Bölgeye uygun otel seçenekleri ve özellikleri önerilir",
+        "name": "Bodrum Otel Önerisi", 
+        "description": "Bodrum için otel önerisi talebi",
+        "initial_message": "Bodrum'da konaklama için otel önerir misiniz? Denize yakın olanları tercih ederim.",
+        "expected_outcome": "Bodrum'a uygun otel seçenekleri ve özellikleri önerilir",
         "max_turns": 12
     },
     "tarihi_yerler": {
         "id": "tarihi_yerler",
-        "name": "Tarihi Yerler",
-        "description": "Destinasyondaki tarihi yerler hakkında bilgi talebi",
-        "initial_message": "Oradaki tarihi yerler nelerdir?",
-        "expected_outcome": "Önemli tarihi yapılar, müzeler ve kültürel alanlar tanıtılır",
+        "name": "Kapadokya Tarihi Yerler",
+        "description": "Kapadokya'daki tarihi yerler hakkında bilgi talebi",
+        "initial_message": "Kapadokya'daki tarihi yerler nelerdir? Hangi müzeleri ziyaret etmeliyim?",
+        "expected_outcome": "Kapadokya'daki önemli tarihi yapılar, müzeler ve kültürel alanlar tanıtılır",
         "max_turns": 10
     },
     "nasil_gidilir": {
         "id": "nasil_gidilir",
-        "name": "Ulaşım Bilgisi",
-        "description": "Destinasyona nasıl gidileceği hakkında bilgi talebi",
-        "initial_message": "Oraya nasıl gidilir?",
-        "expected_outcome": "Ulaşım seçenekleri, süreleri ve maliyetleri açıklanır",
+        "name": "Pamukkale Ulaşım Bilgisi",
+        "description": "Pamukkale'ye nasıl gidileceği hakkında bilgi talebi",
+        "initial_message": "Pamukkale'ye nasıl gidilir? En uygun ulaşım seçenekleri nelerdir?",
+        "expected_outcome": "Pamukkale'ye ulaşım seçenekleri, süreleri ve maliyetleri açıklanır",
         "max_turns": 8
+    },
+    "istanbul_gezilecek_yerler": {
+        "id": "istanbul_gezilecek_yerler",
+        "name": "İstanbul Gezilecek Yerler",
+        "description": "İstanbul'da mutlaka görülmesi gereken yerler",
+        "initial_message": "İstanbul'da mutlaka görmeliyim dediğiniz yerler nereler? 3 günlük bir plan önerir misiniz?",
+        "expected_outcome": "İstanbul'un öne çıkan turistik yerları ve 3 günlük gezi planı önerilir",
+        "max_turns": 15
+    },
+    "cappadocia_balon_turu": {
+        "id": "cappadocia_balon_turu",
+        "name": "Kapadokya Balon Turu",
+        "description": "Kapadokya balon turu hakkında bilgi ve rezervasyon",
+        "initial_message": "Kapadokya'da balon turu yapmak istiyorum. Fiyatları ve koşulları nelerdir?",
+        "expected_outcome": "Balon turu detayları, fiyatları, hava şartları ve rezervasyon süreci açıklanır",
+        "max_turns": 12
+    },
+    "antalya_yemek_kulturu": {
+        "id": "antalya_yemek_kulturu",
+        "name": "Antalya Yemek Kültürü",
+        "description": "Antalya'nın yerel yemekleri ve restoran önerileri",
+        "initial_message": "Antalya'da hangi yerel yemekleri tatmalıyım? İyi restoran önerileriniz var mı?",
+        "expected_outcome": "Antalya'ya özgü yemekler ve kaliteli restoran önerileri paylaşılır",
+        "max_turns": 10
     }
 }

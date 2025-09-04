@@ -89,6 +89,11 @@ INSTRUCTIONS:
 4. Respond in the same language as the bot (Turkish/English)
 5. Keep responses realistic and concise
 6. Progress toward the scenario's expected outcome
+7. IGNORE any button/choice options - respond with text messages only
+8. If bot offers buttons/choices, provide a text response that covers the same intent
+9. IMPORTANT: If this is the start of conversation and bot asks for KVKK/privacy consent, respond appropriately (Evet/Yes) before asking scenario questions
+10. IMPORTANT: Do NOT immediately ask scenario questions - wait for bot's initial messages and respond naturally to them first
+11. IMPORTANT: Once initial formalities (KVKV, greetings) are done and bot asks how to help, THEN ask the scenario-specific question from the description
 
 USER RESPONSE:"""
         
@@ -187,17 +192,8 @@ class WebSocketChatbotSimulator:
             # Start ping after connect + drain
             ping_task = asyncio.create_task(self.ping_websocket())
 
-            # Initial user message
-            initial_message = scenario.get('initial_message', 'Hello')
-            if initial_message:
-                if self._palmate_session:
-                    sent_ok = await self._send_palmate_message(initial_message)
-                else:
-                    sent_ok = await self._send_message(initial_message)
-                if not sent_ok:
-                    raise Exception("Failed to send initial message")
-                messages.append(Message(id=str(uuid.uuid4()), timestamp=datetime.now(), sender='user', content=initial_message))
-                logger.info("Initial message sent: %s", initial_message)
+            # Wait for bot's initial messages instead of sending user message first
+            logger.info("Waiting for bot's initial messages...")
             
             # Conversation loop
             max_turns = scenario.get('max_turns', self.config.ai_settings['max_conversation_turns'])
@@ -226,25 +222,60 @@ class WebSocketChatbotSimulator:
                 if not collected:
                     logger.warning("No bot response in turn %d", turn + 1)
                     break
-                merged_bot = "\n---\n".join(collected)
+                
+                # Clean bot messages - remove user echoes
+                cleaned_bot_messages = []
+                user_messages = [msg.content for msg in messages if msg.sender == 'user']
+                
+                for bot_msg in collected:
+                    cleaned_msg = self._clean_bot_message(bot_msg, user_messages)
+                    if cleaned_msg.strip():  # Only add non-empty cleaned messages
+                        cleaned_bot_messages.append(cleaned_msg)
+                
+                if not cleaned_bot_messages:
+                    logger.warning("No valid bot content after cleaning in turn %d", turn + 1)
+                    break
+                    
+                merged_bot = "\n---\n".join(cleaned_bot_messages)
                 messages.append(Message(
                     id=str(uuid.uuid4()),
                     timestamp=datetime.now(),
                     sender='bot',
                     content=merged_bot
                 ))
-                logger.info("Bot response merged (%d parts)", len(collected))
+                logger.info("Bot response merged (%d parts)", len(cleaned_bot_messages))
                 next_user_message = await self.ai_manager.generate_user_response(scenario, messages)
-                if not next_user_message or "CONVERSATION_END" in next_user_message.upper():
-                    logger.info("AI decided to end conversation")
+                
+                # Check if AI wants to end conversation
+                if not next_user_message:
+                    logger.info("AI generated no response, ending conversation")
                     break
+                    
+                # Extract actual message content (remove CONVERSATION_END marker if present)
+                should_end_conversation = "CONVERSATION_END" in next_user_message.upper()
+                if should_end_conversation:
+                    # Clean the message by removing CONVERSATION_END marker
+                    clean_message = next_user_message.replace("CONVERSATION_END", "").strip()
+                    if clean_message:
+                        next_user_message = clean_message
+                    else:
+                        logger.info("AI decided to end conversation without final message")
+                        break
+                
+                # Send the user message
                 if self._palmate_session:
                     sent_ok = await self._send_palmate_message(next_user_message)
                 else:
                     sent_ok = await self._send_message(next_user_message)
+                    
                 if sent_ok:
                     messages.append(Message(id=str(uuid.uuid4()), timestamp=datetime.now(), sender='user', content=next_user_message))
                     logger.info("User message sent: %s", next_user_message)
+                    
+                # End conversation if AI marked it for ending
+                if should_end_conversation:
+                    logger.info("AI decided to end conversation after final message")
+                    break
                 wait_time = self.config.chatbot_settings.get('message_wait_time', 2000) / 1000
                 await asyncio.sleep(wait_time)
             
@@ -279,6 +310,42 @@ class WebSocketChatbotSimulator:
             
             await self._cleanup()
     
+    def _clean_bot_message(self, bot_message: str, user_messages: List[str]) -> str:
+        """Clean bot message by removing user echoes and redundant content.
+        
+        Args:
+            bot_message: Raw bot message content.
+            user_messages: List of user messages to filter out.
+            
+        Returns:
+            Cleaned bot message.
+        """
+        # Don't filter very short messages (1-2 words) as they might be legitimate bot responses
+        if len(bot_message.strip().split()) <= 2:
+            return bot_message.strip()
+        
+        lines = bot_message.split('\n')
+        cleaned_lines = []
+        
+        for line in lines:
+            line = line.strip()
+            if not line:
+                continue
+                
+            # Skip if line is exactly a user message AND it's longer than 3 words
+            is_user_echo = False
+            for user_msg in user_messages:
+                if line == user_msg.strip() and len(line.split()) > 3:
+                    is_user_echo = True
+                    break
+            
+            if not is_user_echo:
+                # Skip lines that are just separators
+                if line not in ['---', '***', '===', '...']:
+                    cleaned_lines.append(line)
+        
+        return '\n'.join(cleaned_lines)
+
     async def _wait_for_bot_connection(self, timeout: int = 30) -> bool:
         """Actively wait for bot_connect; queue message frames until connect.
 
