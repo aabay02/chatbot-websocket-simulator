@@ -1,0 +1,314 @@
+{
+    "fatura_talebi": {
+        "id": "fatura_talebi",
+        "name": "Fatura Talebi",
+        "description": "Müşteri rezervasyonu için fatura talep ediyor",
+        "initial_message": "Merhaba, rezervasyonum için fatura alabilir miyim?",
+        "expected_outcome": "Müşteriye fatura düzenleme süreci hakkında bilgi verilir ve fatura hazırlanır",
+        "max_turns": 8
+    },
+    "tur_degisikligi_iptali": {
+        "id": "tur_degisikligi_iptali", 
+        "name": "Tur Değişikliği/İptali İletişim",
+        "description": "Müşteri tur değişikliği veya iptali konusunda iletişim kurmak istiyor",
+        "initial_message": "Rezerve ettiğim turu değiştirmek istiyorum, nasıl bir süreç izlemeliyim?",
+        "expected_outcome": "Tur değişikliği/iptali süreçleri ve koşulları hakkında detaylı bilgi verilir",
+        "max_turns": 10
+    },
+    "misafir_tur_iptali": {
+        "id": "misafir_tur_iptali",
+        "name": "Misafir Tur İptali",  
+        "description": "Misafir tarafından satın alınan turun iptal edilmesi talebi",
+        "initial_message": "Satın aldığım turu iptal etmek istiyorum, mümkün mü?",
+        "expected_outcome": "İptal koşulları, iade süreci ve gerekli işlemler hakkında bilgi verilir",
+        "max_turns": 10
+    },
+    "avantajli_ekstra_turlar": {
+        "id": "avantajli_ekstra_turlar",
+        "name": "Avantajlı Ekstra Tur Paketleri",
+        "description": "Müşteri avantajlı ekstra tur paketleri hakkında bilgi almak istiyor",
+        "initial_message": "Avantajlı ekstra tur paketleriniz var mı? Neler dahil?",
+        "expected_outcome": "Mevcut ekstra tur paketleri, fiyatları ve avantajları detaylarıyla sunulur",
+        "max_turns": 12
+    },
+    "ekstra_tur_odemesi": {
+        "id": "ekstra_tur_odemesi",
+        "name": "Ekstra Tur Ödemesi",
+        "description": "Ekstra tur ödemesi ile ilgili sorular",
+        "initial_message": "Ekstra tur ödemesini nasıl yapabilirim?",
+        "expected_outcome": "Ödeme yöntemleri ve ekstra tur ödeme süreci açıklanır",
+        "max_turns": 8
+    },
+    "tur_iptal_hakki": {
+        "id": "tur_iptal_hakki", 
+        "name": "Turlarda İptal Hakkı",
+        "description": "Tur iptal hakları ve koşulları hakkında bilgi talebi",
+        "initial_message": "Turları iptal etme hakkım var mı? Koşulları nelerdir?",
+        "expected_outcome": "İptal hakları, süreler ve koşullar detaylarıyla açıklanır",
+        "max_turns": 9
+    },
+    "tek_kisi_eslestirme": {
+        "id": "tek_kisi_eslestirme",
+        "name": "Tek Kişi Eşleştirme",
+        "description": "Tura tek katılanların 2 kişilik fiyat için eşleşme talebi",
+        "initial_message": "Tek başıma katılacağım, 2 kişilik fiyat için eşleşme imkanınız var mı?",
+        "expected_outcome": "Eşleştirme servisi hakkında bilgi verilir ve süreç açıklanır",
+        "max_turns": 10
+    },
+    "tesis_degisikligi": {
+        "id": "tesis_degisikligi",
+        "name": "Tesis Değişikliği Talebi", 
+        "description": "Müşteri mevcut tesisinden memnun değil ve değiştirmek istiyor",
+        "initial_message": "Tesisimden memnun değilim değiştirmek istiyorum.",
+        "expected_outcome": "Alternatif tesisler önerilir ve değişiklik süreci açıklanır",
+        "max_turns": 12
+    },
+    "oda_manzara": {
+        "id": "oda_manzara",
+        "name": "Oda Manzara Talebi",
+        "description": "Odanın havuz manzarası olup olmadığı sorusu",
+        "initial_message": "Odam havuza bakabilir mi?",
+        "expected_outcome": "Oda özellikleri ve manzara seçenekleri hakkında bilgi verilir",
+        "max_turns": 6
+    },
+    "vize_yardimi": {
+        "id": "vize_yardimi",
+        "name": "Vize Başvuru Yardımı",
+        "description": "Vize başvurusu için yardım talebi",
+        "initial_message": "Vize başvurusu yardımı alabilir miyim?",
+        "expected_outcome": "Vize başvuru süreci ve gerekli evraklar hakkında detaylı bilgi verilir",
+        "max_turns": 15
+    },
+    "vize_kit_gecikme": {
+        "id": "vize_kit_gecikme",
+        "name": "Vize Kiti Gecikme",
+        "description": "Vize kiti gelmediği için müşteri bilgi alıyor",
+        "initial_message": "Vize kiti gelmedi ne zaman gelir?",
+        "expected_outcome": "Vize kiti gönderim durumu kontrol edilir ve tahmini süre verilir",
+        "max_turns": 8
+    },
+    "kredi_karti_problem": {
+        "id": "kredi_karti_problem",
+        "name": "Kredi Kartı Ödeme Problemi",
+        "description": "Kredi kartı ile ödeme yapılırken sorun yaşanıyor",
+        "initial_message": "Kredi kartımla ödeme yapamıyorum, sorun nedir?",
+        "expected_outcome": "Ödeme sorunları tespit edilir ve çözüm önerileri sunulur",
+        "max_turns": 10
+    },
+    "transfer_satin_alma": {
+        "id": "transfer_satin_alma",
+        "name": "Transfer Satın Alma",
+        "description": "Transfer hizmeti satın alma talebi",
+        "initial_message": "Transfer satın almak istiyorum, seçenekleriniz neler?",
+        "expected_outcome": "Transfer seçenekleri, fiyatları ve satın alma süreci açıklanır",
+        "max_turns": 10
+    },
+    "site_ariza": {
+        "id": "site_ariza",
+        "name": "Site Arızası",
+        "description": "Website'de teknik sorun bildirimi",
+        "initial_message": "Siteniz çalışmıyor, rezervasyon yapamıyorum",
+        "expected_outcome": "Teknik sorun kaydedilir ve alternatif rezervasyon yöntemleri önerilir",
+        "max_turns": 8
+    },
+    "rezervasyon_iptal_iade": {
+        "id": "rezervasyon_iptal_iade",
+        "name": "Rezervasyon İptal İadesi",
+        "description": "İptal edilen rezervasyon iadesi talebi",
+        "initial_message": "İptal ettiğim rezervasyonumun iadesini ne zaman alabilirim?",
+        "expected_outcome": "İade süreci, süreleri ve koşulları hakkında bilgi verilir",
+        "max_turns": 9
+    },
+    "odeme_miktari": {
+        "id": "odeme_miktari",
+        "name": "Ödeme Miktarı Sorgusu",
+        "description": "Rezervasyon ödeme miktarı hakkında bilgi talebi",
+        "initial_message": "Rezervasyonum için ne kadar ödeme yapmam gerekiyor?",
+        "expected_outcome": "Detaylı fiyat dökümü ve ödeme planı sunulur",
+        "max_turns": 8
+    },
+    "erken_rezervasyon_guvence": {
+        "id": "erken_rezervasyon_guvence",
+        "name": "Erken Rezervasyon Güvence Paketi",
+        "description": "Erken rezervasyon güvence paketi hakkında bilgi talebi",
+        "initial_message": "Erken rezervasyon güvence paketiniz var mı? Neleri kapsıyor?",
+        "expected_outcome": "Güvence paketi özellikleri, avantajları ve fiyatı açıklanır",
+        "max_turns": 10
+    },
+    "ic_hat_baglanti": {
+        "id": "ic_hat_baglanti",
+        "name": "İç Hat Bağlantı Uçuşu",
+        "description": "İç hat bağlantı uçuşu bilgisi talebi",
+        "initial_message": "İç hat bağlantı uçuşum var mı? Detayları nerede görebilirim?",
+        "expected_outcome": "Uçuş bağlantıları ve detaylı seyahat programı paylaşılır",
+        "max_turns": 8
+    },
+    "arac_kiralama": {
+        "id": "arac_kiralama",
+        "name": "Araç Kiralama",
+        "description": "Araç kiralama hizmeti talebi",
+        "initial_message": "Araç kiralama hizmetiniz var mı? Fiyatları nedir?",
+        "expected_outcome": "Araç kiralama seçenekleri, fiyatları ve rezervasyon süreci açıklanır",
+        "max_turns": 12
+    },
+    "ucak_degisiklik": {
+        "id": "ucak_degisiklik",
+        "name": "Uçak Bileti Değişiklik/İptal",
+        "description": "Uçak bileti iptal, iade veya tarih değişikliği talebi",
+        "initial_message": "Uçak biletimde tarih değişikliği yapmak istiyorum",
+        "expected_outcome": "Bilet değişiklik koşulları, ücretleri ve süreç hakkında bilgi verilir",
+        "max_turns": 12
+    },
+    "iptal_iade_genel": {
+        "id": "iptal_iade_genel",
+        "name": "Genel İptal İade",
+        "description": "Genel iptal ve iade işlemleri hakkında bilgi talebi",
+        "initial_message": "İptal iade koşullarınız nelerdir?",
+        "expected_outcome": "Genel iptal ve iade politikaları detaylarıyla açıklanır",
+        "max_turns": 10
+    },
+    "tatil_uzatma": {
+        "id": "tatil_uzatma",
+        "name": "Tatil Uzatma",
+        "description": "Mevcut tatili uzatma talebi",
+        "initial_message": "Tatilimi uzatmak istiyorum, mümkün mü?",
+        "expected_outcome": "Tatil uzatma seçenekleri ve ek ücretler hakkında bilgi verilir",
+        "max_turns": 10
+    },
+    "hakki_sakli_bakiye": {
+        "id": "hakki_sakli_bakiye",
+        "name": "Hakkı Saklı Bakiye",
+        "description": "Hakkı saklı bakiye durumu sorgusu",
+        "initial_message": "Hakkı saklı bakiyem var mı? Nasıl kullanabilirim?",
+        "expected_outcome": "Bakiye durumu kontrol edilir ve kullanım şartları açıklanır",
+        "max_turns": 8
+    },
+    "tesis_kapali": {
+        "id": "tesis_kapali",
+        "name": "Tesis Satışa Kapalı",
+        "description": "İstenilen tesisin satışa kapalı olması durumu",
+        "initial_message": "İstediğim tesis satışa kapalı görünüyor, alternatifler var mı?",
+        "expected_outcome": "Benzer özellikli alternatif tesisler önerilir",
+        "max_turns": 12
+    },
+    "rezervasyon_bilgi": {
+        "id": "rezervasyon_bilgi",
+        "name": "Rezervasyon Bilgisi",
+        "description": "Mevcut rezervasyon bilgilerini öğrenme talebi",
+        "initial_message": "Rezervasyon bilgilerimi görüntüleyebilir miyim?",
+        "expected_outcome": "Rezervasyon detayları paylaşılır",
+        "max_turns": 6
+    },
+    "rezervasyon_sorular": {
+        "id": "rezervasyon_sorular",
+        "name": "Rezervasyon Soruları",
+        "description": "Rezervasyonla ilgili genel sorular",
+        "initial_message": "Rezervasyon yaparken nelere dikkat etmeliyim?",
+        "expected_outcome": "Rezervasyon süreci ve dikkat edilmesi gerekenler açıklanır",
+        "max_turns": 10
+    },
+    "tur_kesin_kalkis": {
+        "id": "tur_kesin_kalkis",
+        "name": "Tur Kesin Kalkış",
+        "description": "Turun kesin kalkışlı olup olmadığı sorgusu",
+        "initial_message": "Tur kesin kalkışlı mı?",
+        "expected_outcome": "Tur durumu ve kalkış garantisi hakkında bilgi verilir",
+        "max_turns": 6
+    },
+    "rezervasyon_yaptirma": {
+        "id": "rezervasyon_yaptirma",
+        "name": "Yeni Rezervasyon",
+        "description": "Yeni rezervasyon yapma talebi",
+        "initial_message": "Rezervasyon yaptırmak istiyorum",
+        "expected_outcome": "Rezervasyon süreci başlatılır ve adım adım rehberlik edilir",
+        "max_turns": 15
+    },
+    "para_birimi": {
+        "id": "para_birimi",
+        "name": "Para Birimi Sorgusu",
+        "description": "Ödeme para birimi hakkında bilgi talebi",
+        "initial_message": "Hangi para birimlerinde ödeme yapabilirim?",
+        "expected_outcome": "Kabul edilen para birimleri ve döviz kurları hakkında bilgi verilir",
+        "max_turns": 6
+    },
+    "nesi_meshur": {
+        "id": "nesi_meshur",
+        "name": "Destinasyon Meşhur Özellikleri",
+        "description": "Gidilen yerin neyle meşhur olduğu hakkında bilgi talebi",
+        "initial_message": "Bu destinasyon nesiyle meşhur?",
+        "expected_outcome": "Destinasyonun meşhur özellikleri, yemekleri ve aktiviteleri tanıtılır",
+        "max_turns": 10
+    },
+    "gezilecek_yerler": {
+        "id": "gezilecek_yerler",
+        "name": "Gezilecek Yerler",
+        "description": "Destinasyonda gezilecek yerler hakkında bilgi talebi",
+        "initial_message": "Orada gezilecek yerler nelerdir?",
+        "expected_outcome": "Önemli turistik yerler, müzeler ve aktiviteler önerilir",
+        "max_turns": 12
+    },
+    "pasaport_vize": {
+        "id": "pasaport_vize",
+        "name": "Pasaport-Vize Gereklilikleri",
+        "description": "Seyahat için pasaport ve vize gereklilikler hakkında bilgi",
+        "initial_message": "Bu seyahat için pasaport ve vize gerekli mi?",
+        "expected_outcome": "Pasaport ve vize gereklilikleri detaylarıyla açıklanır",
+        "max_turns": 10
+    },
+    "tur_sorulari": {
+        "id": "tur_sorulari",
+        "name": "Tur Soruları",
+        "description": "Turlarla ilgili genel sorular",
+        "initial_message": "Turlarınız hakkında bilgi alabilir miyim?",
+        "expected_outcome": "Tur programları, dahil olanlar ve özellikler açıklanır",
+        "max_turns": 12
+    },
+    "hava_durumu": {
+        "id": "hava_durumu",
+        "name": "Hava Durumu Bilgisi",
+        "description": "Destinasyon hava durumu hakkında bilgi talebi",
+        "initial_message": "Oranın hava durumu nasıl?",
+        "expected_outcome": "Mevsimlik hava durumu ve giyim önerileri paylaşılır",
+        "max_turns": 8
+    },
+    "otel_sorulari": {
+        "id": "otel_sorulari",
+        "name": "Otel Soruları",
+        "description": "Otel özellikleri ve hizmetleri hakkında sorular",
+        "initial_message": "Otelimizin özellikleri nelerdir?",
+        "expected_outcome": "Otel özellikleri, hizmetleri ve olanakları detaylarıyla açıklanır",
+        "max_turns": 10
+    },
+    "tur_onerisi": {
+        "id": "tur_onerisi",
+        "name": "Tur Önerisi",
+        "description": "Kişiye özel tur önerisi talebi",
+        "initial_message": "Bana tur önerir misiniz?",
+        "expected_outcome": "Müşteri tercihlerine göre kişiselleştirilmiş tur önerileri sunulur",
+        "max_turns": 15
+    },
+    "otel_onerisi": {
+        "id": "otel_onerisi",
+        "name": "Otel Önerisi", 
+        "description": "Destinasyon için otel önerisi talebi",
+        "initial_message": "Bu bölgede otel önerir misiniz?",
+        "expected_outcome": "Bölgeye uygun otel seçenekleri ve özellikleri önerilir",
+        "max_turns": 12
+    },
+    "tarihi_yerler": {
+        "id": "tarihi_yerler",
+        "name": "Tarihi Yerler",
+        "description": "Destinasyondaki tarihi yerler hakkında bilgi talebi",
+        "initial_message": "Oradaki tarihi yerler nelerdir?",
+        "expected_outcome": "Önemli tarihi yapılar, müzeler ve kültürel alanlar tanıtılır",
+        "max_turns": 10
+    },
+    "nasil_gidilir": {
+        "id": "nasil_gidilir",
+        "name": "Ulaşım Bilgisi",
+        "description": "Destinasyona nasıl gidileceği hakkında bilgi talebi",
+        "initial_message": "Oraya nasıl gidilir?",
+        "expected_outcome": "Ulaşım seçenekleri, süreleri ve maliyetleri açıklanır",
+        "max_turns": 8
+    }
+}
